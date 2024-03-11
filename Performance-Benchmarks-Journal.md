@@ -29,7 +29,7 @@ Last run: N_sw=20, N_s=2, N_t=100: 20.3s (2*20*100= 100 state measurements, 197P
 
 ### Comments
 
-As per the [PSuU workplan](https://hackmd.io/team/blockscience?nav=overview), to be able to generate the measurements with an *Exploratory* coverage, we'll be required to be able to generate measurements across `N_t=500`, `N_s=3` and `N_sw = 2048 * 209 = 428,032`, giving us a total of `2048*209*3*500 = 642,048,000 state measurements`. Assuming a compute speed of 150P/s, we would require 49 days' worth of compute to generate the dataset. Having the *Optimal* coverage implies `3^9*2^2*50*209*5,000 = 4,113,747,000,000` state measurements`, therefore requiring 317,418 days or a `6500x` coverage over the *Exploratory` one.
+As per the [PSuU workplan](https://hackmd.io/team/blockscience?nav=overview), to be able to generate the measurements with an *Exploratory* coverage, we'll be required to be able to generate measurements across `N_t=500`, `N_s=3` and `N_sw = 2048 * 209 = 428,032`, giving us a total of `2048*209*3*500 = 642,048,000` state measurements. Assuming a compute speed of 150P/s, we would require 49 days' worth of compute to generate the dataset. Having the *Optimal* coverage implies `3^9*2^2*50*209*5,000 = 4,113,747,000,000` state measurements, therefore requiring 317,418 days or a `6500x` coverage over the *Exploratory* one.
 
 Assuming a target simulation duration of two hours for the *Exploratory* coverage, we would require a speed-up of 588x. As a hypothesis, we can assume we can have the following stacking performance multipliers by doing the following actions:
 - Disabling `deepcopy`: `10x` improvement
