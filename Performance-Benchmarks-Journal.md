@@ -1,6 +1,10 @@
 Unless otherwise specified, all runs were relative to a Mac M1 platform, which is a 4+4 core platform
 
-## 11 March 2024
+## 11 March 2024, First PSuU-like runs
+
+*Danilo Lessa Bernardineli (BlockScience)*
+
+### Benchmarks
 
 For varying `N_sweep_samples` (`N_t=2, N_s=2`):
 - n=1: 0.09s (2*1*2= 4 state measurements, 44P/s)
@@ -22,3 +26,15 @@ For varying `N_t` with `N_sw=1`, `N_s=10`
 - N_t=1000: 283.0s (10*1*1000 = 10,000 state measurements, 35P/s)
 
 Last run: N_sw=20, N_s=2, N_t=100: 20.3s (2*20*100= 100 state measurements, 197P/s)
+
+### Comments
+
+As per the [PSuU workplan](https://hackmd.io/team/blockscience?nav=overview), to be able to generate the measurements with an *Exploratory* coverage, we'll be required to be able to generate measurements across `N_t=500`, `N_s=3` and `N_sw = 2048 * 209 = 428,032`, giving us a total of 642,048,000 state measurements. Assuming a compute speed of 150P/s, we would require 49 days' worth of compute to generate the dataset. Having the *Optimal* coverage implies a `16.6x` multiplier.
+
+Assuming a target simulation duration of two hours for the *Exploratory* coverage (therefore, 33 hours for the *Optimal* coverage), we would require a speed-up of 588x. As a hypothesis, we can assume we can have the following stacking performance multipliers by doing the following actions:
+- Disabling `deepcopy`: `10x` improvement
+- Model optimizations: `2x` improvement (`20x` cumulative)
+- Simulation optimizations: `2x` improvement (`40x` cumulative)
+- Running on a cloud VM: `20x` improvement (`800x` cumulative)
+
+Therefore, the simulations seems to be computationally feasible
